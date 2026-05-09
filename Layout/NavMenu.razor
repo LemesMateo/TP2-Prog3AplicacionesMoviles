@@ -1,0 +1,71 @@
+﻿@inject TP2BlazorWASM.Services.SesionService SesionService
+@implements IDisposable
+
+<div class="top-row ps-3 navbar navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="">TP2BlazorWASM</a>
+        <button title="Navigation menu" class="navbar-toggler" @onclick="ToggleNavMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </div>
+</div>
+
+<div class="@NavMenuCssClass nav-scrollable" @onclick="ToggleNavMenu">
+    <nav class="nav flex-column">
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
+            </NavLink>
+        </div>
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="lista-personas">
+                <span class="bi bi-people-fill" aria-hidden="true"></span> Lista de Personas
+            </NavLink>
+        </div>
+        <div class="nav-item px-3">
+            @if (SesionService.EstaLogueado)
+            {
+                <button class="nav-link btn btn-link" @onclick="CerrarSesion">
+                    <span class="bi bi-box-arrow-left" aria-hidden="true"></span> Cerrar Sesión
+                </button>
+            }
+            else
+            {
+                <NavLink class="nav-link" href="login">
+                    <span class="bi bi-box-arrow-in-right" aria-hidden="true"></span> Iniciar Sesión
+                </NavLink>
+            }
+        </div>
+    </nav>
+</div>
+
+@code {
+    private bool collapseNavMenu = true;
+
+    private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
+
+    protected override void OnInitialized()
+    {
+        SesionService.OnCambio += ActualizarEstado;
+    }
+
+    private void ActualizarEstado()
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void CerrarSesion()
+    {
+        SesionService.CerrarSesion();
+    }
+
+    private void ToggleNavMenu()
+    {
+        collapseNavMenu = !collapseNavMenu;
+    }
+
+    public void Dispose()
+    {
+        SesionService.OnCambio -= ActualizarEstado;
+    }
+}

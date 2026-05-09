@@ -1,0 +1,150 @@
+@page "/lista-personas"
+@using TP2BlazorWASM.Models
+
+<PageTitle>Lista de Personas</PageTitle>
+
+<div class="container py-4">
+
+    <div class="page-header-bar">
+        <h3>Lista de Personas</h3>
+        <p>Registro de personas del sistema</p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 tabla-personas">
+                    <thead>
+                        <tr>
+                            <th>Foto</th>
+                            <th>#</th>
+                            <th>Nombre Completo</th>
+                            <th>Email</th>
+                            <th>Domicilio</th>
+                            <th>Nacimiento</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var persona in personas)
+                        {
+                            <tr>
+                                <td>
+                                    <img src="@persona.RutaImagen"
+                                         alt="Foto de @persona.NombreCompleto"
+                                         class="avatar-persona" />
+                                </td>
+                                <td><span class="badge rounded-pill" style="background-color:#84BC9C;color:#0A2342;">@persona.Id</span></td>
+                                <td><strong>@persona.NombreCompleto</strong></td>
+                                <td class="text-muted">@persona.Email</td>
+                                <td class="text-muted">@persona.Domicilio</td>
+                                <td>@persona.FechaNacimiento.ToString("dd/MM/yyyy")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@code {
+    private List<Persona> personas = new();
+
+    protected override void OnInitialized()
+    {
+        personas = new List<Persona>
+        {
+            new Persona
+            {
+                Id = 1,
+                NombreCompleto = "María González",
+                Email = "maria.gonzalez@email.com",
+                Domicilio = "Av. Corrientes 1234, CABA",
+                FechaNacimiento = new DateTime(1990, 5, 15),
+                RutaImagen = "images/persona-generica.png"
+            },
+            new Persona
+            {
+                Id = 2,
+                NombreCompleto = "Juan Pérez",
+                Email = "juan.perez@email.com",
+                Domicilio = "Calle Rivadavia 5678, Córdoba",
+                FechaNacimiento = new DateTime(1985, 8, 22),
+                RutaImagen = "images/persona-generica.png"
+            },
+            new Persona
+            {
+                Id = 3,
+                NombreCompleto = "Ana Martínez",
+                Email = "ana.martinez@email.com",
+                Domicilio = "Av. San Martín 910, Rosario",
+                FechaNacimiento = new DateTime(1992, 3, 10),
+                RutaImagen = "images/persona-generica.png"
+            },
+            new Persona
+            {
+                Id = 4,
+                NombreCompleto = "Carlos Rodríguez",
+                Email = "carlos.rodriguez@email.com",
+                Domicilio = "Calle Belgrano 456, Mendoza",
+                FechaNacimiento = new DateTime(1988, 11, 5),
+                RutaImagen = "images/persona-generica.png"
+            },
+            new Persona
+            {
+                Id = 5,
+                NombreCompleto = "Laura Fernández",
+                Email = "laura.fernandez@email.com",
+                Domicilio = "Av. Libertador 789, CABA",
+                FechaNacimiento = new DateTime(1995, 1, 28),
+                RutaImagen = "images/persona-generica.png"
+            },
+            new Persona
+            {
+                Id = 6,
+                NombreCompleto = "Diego López",
+                Email = "diego.lopez@email.com",
+                Domicilio = "Calle Mitre 321, Tucumán",
+                FechaNacimiento = new DateTime(1987, 7, 14),
+                RutaImagen = "images/persona-generica.png"
+            },
+            new Persona
+            {
+                Id = 7,
+                NombreCompleto = "Sofía Sánchez",
+                Email = "sofia.sanchez@email.com",
+                Domicilio = "Av. 9 de Julio 654, CABA",
+                FechaNacimiento = new DateTime(1993, 9, 19),
+                RutaImagen = "images/persona-generica.png"
+            },
+            new Persona
+            {
+                Id = 8,
+                NombreCompleto = "Martín García",
+                Email = "martin.garcia@email.com",
+                Domicilio = "Calle Sarmiento 987, La Plata",
+                FechaNacimiento = new DateTime(1991, 4, 7),
+                RutaImagen = "images/persona-generica.png"
+            },
+            new Persona
+            {
+                Id = 9,
+                NombreCompleto = "Valentina Torres",
+                Email = "valentina.torres@email.com",
+                Domicilio = "Av. Colón 147, Córdoba",
+                FechaNacimiento = new DateTime(1994, 12, 30),
+                RutaImagen = "images/persona-generica.png"
+            },
+            new Persona
+            {
+                Id = 10,
+                NombreCompleto = "Lucas Romero",
+                Email = "lucas.romero@email.com",
+                Domicilio = "Calle España 258, Rosario",
+                FechaNacimiento = new DateTime(1989, 6, 12),
+                RutaImagen = "images/persona-generica.png"
+            }
+        };
+    }
+}

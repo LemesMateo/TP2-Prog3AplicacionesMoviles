@@ -1,0 +1,61 @@
+@page "/login"
+@inject TP2BlazorWASM.Services.SesionService SesionService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Iniciar Sesión</PageTitle>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Iniciar Sesión</h3>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="usuario" class="form-label">Usuario</label>
+                        <input type="text" class="form-control" id="usuario" @bind="usuario" placeholder="Ingrese su usuario" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="contrasena" class="form-label">Contraseña</label>
+                        <input type="password" class="form-control" id="contrasena" @bind="contrasena" placeholder="Ingrese su contraseña" />
+                    </div>
+                    <div class="d-grid">
+                        <button class="btn btn-primary" @onclick="Validar">Ingresar</button>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(mensaje))
+                    {
+                        <div class="alert @alertClass mt-3 mb-0" role="alert">
+                            @mensaje
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string usuario = "";
+    private string contrasena = "";
+    private string mensaje = "";
+    private string alertClass = "";
+
+    private async Task Validar()
+    {
+        if (usuario == "alumno" && contrasena == "1234")
+        {
+            SesionService.IniciarSesion();
+            mensaje = "¡Bienvenido! Login exitoso. Redirigiendo...";
+            alertClass = "alert-success";
+            await Task.Delay(5000);
+            NavigationManager.NavigateTo("/");
+        }
+        else
+        {
+            mensaje = "Error: Usuario o contraseña incorrectos. Intente nuevamente.";
+            alertClass = "alert-danger";
+        }
+    }
+}
