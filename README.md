@@ -2,12 +2,12 @@
 
 Este proyecto es una aplicación web moderna desarrollada con **Blazor WebAssembly (WASM)** y **.NET 9.0**. Implementa componentes reutilizables, gestión de modelos de datos y lógica de validación del lado del cliente.
 
-## 🚀 Tecnologías
+##  Tecnologías
 - **Framework:** .NET 9.0 (Standalone WASM)
 - **UI:** Bootstrap 5 (Custom Modern Palette)
 - **Lenguaje:** C# / Razor
 
-## 📱 Pantallas Principales
+##  Pantallas Principales
 
 1. **Home (`/`)**: 
    - Sección interactiva "Hero" de bienvenida.
@@ -23,7 +23,7 @@ Este proyecto es una aplicación web moderna desarrollada con **Blazor WebAssemb
    - Feedback visual mediante alertas de Bootstrap.
    - Redirección automática tras éxito y gestión de estado de sesión (Servicio Scoped).
 
-## 🎨 Diseño UI
+##  Diseño UI
 La aplicación utiliza una paleta de colores moderna:
 - `Prussian Blue (#0A2342)` para estructura.
 - `Seagrass (#2CA58D)` para acciones.
