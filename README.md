@@ -1,4 +1,4 @@
-# TP2 Blazor WebAssembly - Programación III
+# TP2 Blazor WebAssembly - Programación III: Aplicaciones Moviles
 
 Este proyecto es una aplicación web moderna desarrollada con **Blazor WebAssembly (WASM)** y **.NET 9.0**. Implementa componentes reutilizables, gestión de modelos de datos y lógica de validación del lado del cliente.
 
@@ -30,4 +30,4 @@ La aplicación utiliza una paleta de colores moderna:
 - Diseño **Mobile-first** con navegación adaptativa.
 
 ---
-*Proyecto académico desarrollado para Programación III.*
+*Proyecto académico desarrollado para Programación III: Aplicaciones Moviles.*
